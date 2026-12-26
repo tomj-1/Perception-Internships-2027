@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Fieldview · Perception internships</title>
+<link rel=stylesheet href=style.css>
+<header><b><i>◉</i> Fieldview</b><nav><button id=roles class=on>Internships</button><button id=health>Coverage</button></nav></header>
+<main><small id=sync>Loading live snapshot…</small>
+<h1>Perception internships</h1>
+<section id=board>
+<div class=bar><input type=search id=query placeholder="Search roles, skills, companies…" aria-label=Search>
+<select id=area aria-label=Location><option value="">Worldwide</option><option>US</option><option>International</option><option>Unknown</option></select>
+<select id=sort aria-label=Sort><option>Best fit</option><option>Newest discovery</option><option>Recently posted</option><option>Company</option></select></div>
+<div class=bar><select id=view aria-label=Status><option>Open</option><option>Saved</option><option>Applied</option><option>Ignored</option><option>Expired</option></select>
+<label><input id=fresh type=checkbox> New since last visit</label><label><input id=season type=checkbox> Summer 2027 only</label></div>
+<p id=count></p><div id=cards></div></section>
+<section id=coverage hidden><div id=stats></div><p>Sources include employers across all industries. Labels may overlap. Sector keywords come from job descriptions and can include incidental mentions. Successful checks can return zero matches. Read counts reflect screened descriptions. Some boards return limited results.</p>
+<div class=bar><input type=search id=lookup placeholder="Source or sector" aria-label="Source or sector"><select id=condition aria-label=Health><option>All sources</option><option>Working</option><option>Failed or partial</option></select></div><div id=sources></div></section>
+<footer>Summer 2027 · Tracking stays in this browser. Verify pay, dates and eligibility with the employer. Unconfirmed listings expire after two successful scans without a match.</footer></main>
+<script src=app.js></script></html>

@@ -1,0 +1,47 @@
+name: Refresh internships
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python tracker.py
+      - id: alerts
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python tracker.py --notify
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json
+          git commit -m "Refresh public internship snapshot"
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - if: steps.alerts.outcome == 'failure'
+        run: exit 1
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}

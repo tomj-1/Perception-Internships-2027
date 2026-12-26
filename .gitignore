@@ -1,0 +1,10 @@
+raw.json
+__pycache__/
+.env
+*.log
+.venv/
+node_modules/
+working.csv
+failed.csv
+Fieldview.html
+.ruff_cache/
